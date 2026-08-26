@@ -1,0 +1,12 @@
+# Scratch output from the settings-table generator
+_tables/
+_tables_fw/
+
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle build output directory
+build
+
+.idea
+.kotlin
