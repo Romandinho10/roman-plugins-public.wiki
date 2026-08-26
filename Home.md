@@ -1,6 +1,6 @@
 # G Plugins
 
-A set of plugins for the detuks client developed by Roman
+A set of plugins developed by Roman
 
 ## Plugins
 
