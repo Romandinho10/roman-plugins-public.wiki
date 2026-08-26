@@ -35,6 +35,25 @@ Stackable items — runes, arrows, darts, teleport tabs — carry a **Minimum** 
 
 This is what stops a plugin from restocking ammunition every single trip, or from taking a full stack when a handful will do.
 
+## Buying and restocking
+
+You do not need to stock your bank before starting. Anything a loadout asks for is bought for you:
+
+- **Missing items are purchased.** If a loadout item is not in your bank, the plugin buys it rather than refusing to start.
+- **Consumables are restocked when they run out.** Food, potions, runes and ammunition are re-bought mid-session without stopping the trip.
+
+All you need to supply is the coins.
+
+### Buying in bulk
+
+Consumables are not bought one trip at a time. **Trips to restock** in [common settings](Common-Settings) decides how many trips' worth are bought at once — 20 by default, so a restock run covers a long stretch before it has to shop again.
+
+This is where the **Minimum** stack size matters: it is the level at which an item counts as run out and triggers a restock.
+
+### Items bought as notes
+
+A rune pouch and a looting bag cannot be bought directly. The plugin buys the promissory note for them instead and redeems it, which happens on its own and needs nothing from you.
+
 ## Where loadouts are stored
 
 Loadouts are saved as files in the `g-loadouts` folder inside your RuneLite directory. They persist across updates, and you can back them up or copy them between installs by copying that folder.
