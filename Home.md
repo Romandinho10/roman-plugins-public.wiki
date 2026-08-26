@@ -1,4 +1,4 @@
-# Roman's Plugins
+# G Plugins
 
 A set of plugins for the detuks client developed by Roman
 
