@@ -26,8 +26,8 @@ Everything else is optional and falls back to one of those three.
 
 You also need:
 
-- Supplies affordable in the bank — food, restores, and combat potions.
-- **Thralls** additionally need 76 Magic, the Arceuus spellbook, and a rune pouch you have filled with fire, blood and cosmic runes yourself. The plugin does not fill the pouch for you.
+- Supplies either in the bank or enough coins to purchase them — food, restores, and combat potions.
+- **Thralls** additionally need 76 Magic.
 
 ## Setup
 
