@@ -17,6 +17,7 @@
 - [G Gauntlet](G-Gauntlet)
 - [G Scurrius](G-Scurrius)
 - [G ToA](G-ToA)
+- [G GWD Series](God-Wars-Dungeon)
 
 ### Minigames
 
