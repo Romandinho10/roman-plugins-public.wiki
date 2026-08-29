@@ -91,10 +91,10 @@ Everything below the plugin's own settings — **Other** and **Webhooks** — is
 
 Kills **General Graardor**. Killcount comes from goblins, hobgoblins and jogres.
 
-| Method | Tiles | Cannon | Built for |
-|---|---|---|---|
-| **6:0** *(default)* | 6 | no | A crossbow. The simpler of the two. |
-| **9:0** | 9 | required | A bow of Faerdhinen. Places a cannon and uses cannon clicks in place of some steps. |
+| Method | Cannon | Built for |
+|---|---|---|
+| **6:0** *(default)* | no | A crossbow. The simpler of the two. |
+| **9:0** | required | A bow of Faerdhinen. Places a cannon and uses cannon clicks in place of some steps. |
 
 **6:0** waits for one of the bodyguards to be alive before committing to the rotation, and attacks Graardor directly until then.
 
@@ -106,10 +106,10 @@ Kills **General Graardor**. Killcount comes from goblins, hobgoblins and jogres.
 
 Kills **Commander Zilyana**. Killcount comes from Saradomin priests, Knights of Saradomin and spiritual warriors — the last of those needs **68 Slayer**, and without it you are left with priests and knights only.
 
-| Method | Tiles | Cannon | Built for |
-|---|---|---|---|
-| **Bowfa** *(default)* | 17 | no | A bow of Faerdhinen. |
-| **Crossbow** | 23 | no | A crossbow. A longer route around the same room. |
+| Method | Cannon | Built for |
+|---|---|---|
+| **Bowfa** *(default)* | no | A bow of Faerdhinen. |
+| **Crossbow** | no | A crossbow. A longer route around the same room. |
 
 Neither uses a cannon. Both handle attack style the same way: past 7 tiles it switches to longrange, inside that it goes back to rapid, and it attacks from the reset tile before it starts moving again.
 
@@ -119,10 +119,10 @@ Both of the Saradomin ropes are checked separately from the dungeon entrance rop
 
 Kills **K'ril Tsutsaroth**. Killcount comes from imps and bloodvelds — bloodvelds need **50 Slayer**.
 
-| Method | Tiles | Cannon | Built for |
-|---|---|---|---|
-| **Crossbow** *(default)* | 7 | no | A crossbow. |
-| **Bowfa** | 7 | required | A bow of Faerdhinen, with a cannon and cannon clicks. |
+| Method | Cannon | Built for |
+|---|---|---|
+| **Crossbow** *(default)* | no | A crossbow. |
+| **Bowfa** | required | A bow of Faerdhinen, with a cannon and cannon clicks. |
 
 Zamorak has two settings the other bosses do not:
 
