@@ -54,8 +54,6 @@ You also need:
 | Expert (435) | |
 | Expert (545) | |
 
-There is deliberately no 450 preset. At that level the presets would have to include **Dehydration**, which blocks Saradomin brews, and the plugin's supply handling relies on them.
-
 Going from 300 to 435 adds four invocations: Stay Vigilant and Feeling Special (both Akkha-only), plus Walk the Path and Pathmaster. The last two raise every path's level, which makes all four path bosses tankier and their mechanics faster.
 
 ### What each preset turns on
