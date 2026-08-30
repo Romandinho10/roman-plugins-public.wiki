@@ -58,6 +58,28 @@ There is deliberately no 450 preset. At that level the presets would have to inc
 
 Going from 300 to 435 adds four invocations: Stay Vigilant and Feeling Special (both Akkha-only), plus Walk the Path and Pathmaster. The last two raise every path's level, which makes all four path bosses tankier and their mechanics faster.
 
+### What each preset turns on
+
+The **base set** used by every expert preset is these 24:
+
+Hardcore, Deadly Prayers, On a Diet, Lively Larvae, More Overlords, Blowing Mud, Aerial Assault, Not Just a Head, Arterial Spray, Blood Thinners, Upset Stomach, Double Trouble, Stay Vigilant, Feeling Special, Mind the Gap, Gotta Have Faith, Jungle Japes, Shaking Things Up, Ancient Haste, Acceleration, Penetration, Overclocked, Overclocked 2, Insanity.
+
+| Preset | Invocations |
+|---|---|
+| Manual | *(none — the board is left alone)* |
+| Entry (0) | *(board cleared)* |
+| Below 150 | Double Trouble only |
+| Normal (150) | Hardcore, On a Diet, Lively Larvae, More Overlords, Aerial Assault, Not Just a Head, Arterial Spray, Double Trouble, Mind the Gap, Gotta Have Faith, Jungle Japes, Shaking Things Up |
+| Expert (300) | Base set **without** Stay Vigilant and Feeling Special |
+| Expert (335) | Base set |
+| Expert (395) | Base + Walk the Path |
+| Expert (400) | Base + Walk the Path + Pathseeker |
+| Expert (425) | Base + Walk the Path + Pathfinder |
+| Expert (435) | Base + Walk the Path + Pathmaster |
+| Expert (545) | Base + No Help Needed, Dehydration, Medic!, Boulderdash, Keep Back, Walk for It, Walk the Path, Pathfinder, Try Again |
+
+**Overly Draining is never enabled by any preset.** It makes every special attack cost the full 100%, and the plugin accounts for that when deciding whether it can afford a spec — but if you see it active, you either set it by hand or you are on **Manual**.
+
 ## Settings
 
 ### Raid
