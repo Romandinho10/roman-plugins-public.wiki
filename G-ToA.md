@@ -43,18 +43,17 @@ You also need:
 
 | Preset | Notes |
 |---|---|
-| Manual | Leaves the board exactly as you left it. Use this if you set invocations by hand. |
-| Entry (0) | Clears everything. |
+| Entry (20) | Double Trouble only. |
 | Normal (150) | |
 | Expert (300) | |
 | Expert (335) | The default, and the baseline the other expert presets are built from. |
-| Expert (395) | |
+| Expert (385) | |
 | Expert (400) | |
-| Expert (425) | |
 | Expert (435) | |
-| Expert (545) | |
+| Expert (500 - Auto) | The 515 preset without More Overlords — noticeably faster Kephri. Requires a Keris partisan of the sun — see below. |
+| Expert (515 - Auto) | The Dehydration preset. Requires a Keris partisan of the sun — see below. |
 
-Going from 300 to 435 adds four invocations: Stay Vigilant and Feeling Special (both Akkha-only), plus Walk the Path and Pathmaster. The last two raise every path's level, which makes all four path bosses tankier and their mechanics faster.
+Going from 300 to 435 restores Hardcore and Aerial Assault, then adds Walk the Path and Pathmaster. The last two raise every path's level, which makes all four path bosses tankier and their mechanics faster.
 
 ### What each preset turns on
 
@@ -64,19 +63,36 @@ Hardcore, Deadly Prayers, On a Diet, Lively Larvae, More Overlords, Blowing Mud,
 
 | Preset | Invocations |
 |---|---|
-| Manual | *(none — the board is left alone)* |
-| Entry (0) | *(board cleared)* |
-| Below 150 | Double Trouble only |
+| Entry (20) | Double Trouble only |
 | Normal (150) | Hardcore, On a Diet, Lively Larvae, More Overlords, Aerial Assault, Not Just a Head, Arterial Spray, Double Trouble, Mind the Gap, Gotta Have Faith, Jungle Japes, Shaking Things Up |
-| Expert (300) | Base set **without** Stay Vigilant and Feeling Special |
+| Expert (300) | Base set **without** Hardcore and Aerial Assault. Feeling Special stays on deliberately — Akkha's memory replay runs faster with it, and that is the timing the plugin's memory skip is built for. |
 | Expert (335) | Base set |
-| Expert (395) | Base + Walk the Path |
+| Expert (385) | Base + Walk the Path |
 | Expert (400) | Base + Walk the Path + Pathseeker |
-| Expert (425) | Base + Walk the Path + Pathfinder |
 | Expert (435) | Base + Walk the Path + Pathmaster |
-| Expert (545) | Base + No Help Needed, Dehydration, Medic!, Boulderdash, Keep Back, Walk for It, Walk the Path, Pathfinder, Try Again |
+| Expert (500 - Auto) | Base **without** More Overlords + No Help Needed, Dehydration, Boulderdash, Keep Back, Walk the Path, Pathfinder |
+| Expert (515 - Auto) | Base + No Help Needed, Dehydration, Boulderdash, Keep Back, Walk the Path, Pathfinder |
 
-**Overly Draining is never enabled by any preset.** It makes every special attack cost the full 100%, and the plugin accounts for that when deciding whether it can afford a spec — but if you see it active, you either set it by hand or you are on **Manual**.
+**Medic!** is never enabled — the OSRS wiki flags it as bad for solo play (scarab swarms attack you throughout the Kephri fight and heal her). More Overlords and Double Trouble stay on: the plugin handles the extra shield-phase scarab and Akkha's doubled specials mechanically, so they are cheap raid levels for it even though the OSRS wiki advises solo players against them.
+
+**The Dehydration presets (500 and 515)** disable healing potions, so the plugin banks extra restores instead of brews, claims the power bundle from the helpful spirit, and brings a **Keris partisan of the sun** along automatically for its emergency special. If you do not own one but have a **Keris partisan** and a **Jewel of the sun** in the bank, the plugin withdraws them and attaches the jewel to create it. With neither available, it falls back to the Normal (150) preset instead of starting a raid it cannot sustain. Under Dehydration most special attacks are withheld — only defence reduction, the Ba-Ba spec and the whack weapon stay enabled.
+
+### Supported invocations
+
+These are the invocations the plugin has logic for — every preset is built from this set:
+
+- **Attempts:** Try Again, Persistence, Softcore Run, Hardcore Run — any of these; they only govern how many attempts you get.
+- **Helpful Spirit:** Need Some Help?, Need Less Help?, No Help Needed.
+- **Paths:** Walk the Path, Pathseeker, Pathfinder, Pathmaster — all boss logic is path-level aware.
+- **Restoration:** On a Diet, Overly Draining, and Dehydration (bring a Keris partisan of the sun).
+- **Kephri:** Lively Larvae, More Overlords, Blowing Mud, Aerial Assault, and Medic! (handled via a wider dung ring, but the OSRS wiki advises against it solo — the presets never enable it).
+- **Zebak:** Not Just a Head, Arterial Spray, Blood Thinners, Upset Stomach.
+- **Akkha:** Double Trouble, Keep Back, Stay Vigilant, Feeling Special.
+- **Ba-Ba:** Mind the Gap, Gotta Have Faith, Jungle Japes, Shaking Things Up, Boulderdash.
+- **Wardens:** Ancient Haste, Acceleration, Penetration, Overclocked, Overclocked 2, Insanity.
+- **Prayer:** Deadly Prayers.
+
+**Not supported:** Quiet Prayers (the plugin does not compensate for weakened protection prayers) and the whole time-limit family — Walk for It, Jog for It, Run for It, Sprint for It (the plugin has no awareness of the raid timer).
 
 ## Settings
 
@@ -84,7 +100,8 @@ Hardcore, Deadly Prayers, On a Diet, Lively Larvae, More Overlords, Blowing Mud,
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Raid level** | Expert (335) | Invocation preset to set before starting; Manual leaves the board alone, Entry clears everything |
+| **Raid level** | Expert (335) | Invocation preset to set before starting; Entry sets Double Trouble only |
+| **Start BaBa** | `true` | Do the paths in the order Ba-Ba, Kephri, Akkha, Zebak; off uses Zebak, Kephri, Akkha, Ba-Ba |
 | **Stop after** | `0` | Stop once this many raids are completed (0 = never stop) |
 | **Flick prayers** | `true` | Flick prayers each tick instead of leaving them on |
 

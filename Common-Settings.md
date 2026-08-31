@@ -10,11 +10,11 @@ Framework behaviour — how the bot banks, whether it logs, and what it does abo
 |---|---|---|
 | **High ping** | `false` | Pause a couple of ticks after every bank withdrawal so slow connections can settle |
 | **Logging** | `false` | Attach a log console to the bottom of the client |
-| **Bank speed** | `10` | How many banking actions per tick (2-10) |
+| **Bank speed** | `Fast` | How many banking actions to perform per tick — Slow (2), Medium (3) or Fast (4) |
 | **Renew membership** | `true` | Redeem or buy a bond when membership is about to run out |
 | **Trips to restock** | `20` | How many trips worth of supplies the restocker buys at once |
 
-**Bank speed** is the one worth knowing about. It caps how many banking actions happen per tick, from 2 to 10. Lower it if your connection struggles and withdrawals come out garbled; **High ping** goes further and pauses for a couple of ticks after every withdrawal.
+**Bank speed** is the one worth knowing about. It caps how many banking actions happen per tick — Slow is 2, Medium is 3, Fast is 4. Lower it if your connection struggles and withdrawals come out garbled; **High ping** goes further and pauses for a couple of ticks after every withdrawal.
 
 **Renew membership** redeems a bond from your bank when membership is nearly up, and buys one from the Grand Exchange if you have none.
 
