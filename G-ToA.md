@@ -46,12 +46,14 @@ You also need:
 | Entry (20) | Double Trouble only. |
 | Normal (150) | |
 | Expert (300) | |
-| Expert (335) | The default, and the baseline the other expert presets are built from. |
+| Expert (335) | The baseline the other expert presets are built from. |
 | Expert (385) | |
 | Expert (400) | |
 | Expert (435) | |
-| Expert (500 - Auto) | The 515 preset without More Overlords — noticeably faster Kephri. Requires a Keris partisan of the sun — see below. |
-| Expert (515 - Auto) | The Dehydration preset. Requires a Keris partisan of the sun — see below. |
+| Expert (470 - Auto) | The 485 preset without More Overlords — noticeably faster Kephri. No Dehydration: normal healing, no keris needed. |
+| Expert (485 - Auto) | The 515 preset without Dehydration — normal healing, no keris needed. |
+| Expert (500 - Auto - D) | The 515 preset without More Overlords — noticeably faster Kephri. Dehydration is on: requires a Keris partisan of the sun — see below. |
+| Expert (515 - Auto - D) | The full Dehydration preset. Requires a Keris partisan of the sun — see below. |
 
 Going from 300 to 435 restores Hardcore and Aerial Assault, then adds Walk the Path and Pathmaster. The last two raise every path's level, which makes all four path bosses tankier and their mechanics faster.
 
@@ -70,12 +72,16 @@ Hardcore, Deadly Prayers, On a Diet, Lively Larvae, More Overlords, Blowing Mud,
 | Expert (385) | Base + Walk the Path |
 | Expert (400) | Base + Walk the Path + Pathseeker |
 | Expert (435) | Base + Walk the Path + Pathmaster |
-| Expert (500 - Auto) | Base **without** More Overlords + No Help Needed, Dehydration, Boulderdash, Keep Back, Walk the Path, Pathfinder |
-| Expert (515 - Auto) | Base + No Help Needed, Dehydration, Boulderdash, Keep Back, Walk the Path, Pathfinder |
+| Expert (470 - Auto) | Base **without** More Overlords + No Help Needed, Boulderdash, Keep Back, Walk the Path, Pathfinder |
+| Expert (485 - Auto) | Base + No Help Needed, Boulderdash, Keep Back, Walk the Path, Pathfinder |
+| Expert (500 - Auto - D) | Base **without** More Overlords + No Help Needed, Dehydration, Boulderdash, Keep Back, Walk the Path, Pathfinder |
+| Expert (515 - Auto - D) | Base + No Help Needed, Dehydration, Boulderdash, Keep Back, Walk the Path, Pathfinder |
 
 **Medic!** is never enabled — the OSRS wiki flags it as bad for solo play (scarab swarms attack you throughout the Kephri fight and heal her). More Overlords and Double Trouble stay on: the plugin handles the extra shield-phase scarab and Akkha's doubled specials mechanically, so they are cheap raid levels for it even though the OSRS wiki advises solo players against them.
 
-**The Dehydration presets (500 and 515)** disable healing potions, so the plugin banks extra restores instead of brews, claims the power bundle from the helpful spirit, and brings a **Keris partisan of the sun** along automatically for its emergency special. If you do not own one but have a **Keris partisan** and a **Jewel of the sun** in the bank, the plugin withdraws them and attaches the jewel to create it. With neither available, it falls back to the Normal (150) preset instead of starting a raid it cannot sustain. Under Dehydration most special attacks are withheld — only defence reduction, the Ba-Ba spec and the whack weapon stay enabled.
+**The four top presets pair up.** 470 and 485 are the keris-free boards; 500 and 515 are the same boards with **Dehydration** added (the "- D" in the name). Within each pair the only difference is **More Overlords**: 485 and 515 have it, 470 and 500 drop it for a noticeably faster Kephri.
+
+**The Dehydration presets (500 and 515)** disable healing potions, so the plugin banks extra restores instead of brews, claims the power bundle from the helpful spirit, and brings a **Keris partisan of the sun** along automatically for its emergency special. If you do not own one but have a **Keris partisan** and a **Jewel of the sun** in the bank, the plugin withdraws them and attaches the jewel to create it. With neither available, it drops to the matching non-Dehydration board — 515 runs as 485 and 500 as 470 — until a keris or jewel shows up in the bank, then returns to the full preset. You can also pick Expert (470 - Auto) or Expert (485 - Auto) directly to run those boards permanently — normal brews and food work there. Under Dehydration most special attacks are withheld — only defence reduction, the Ba-Ba spec and the whack weapon stay enabled.
 
 ### Supported invocations
 
@@ -100,7 +106,7 @@ These are the invocations the plugin has logic for — every preset is built fro
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Raid level** | Expert (335) | Invocation preset to set before starting; Entry sets Double Trouble only |
+| **Raid level** | Expert (515 - Auto - D) | Invocation preset to set before starting; Entry sets Double Trouble only |
 | **Start BaBa** | `true` | Do the paths in the order Ba-Ba, Kephri, Akkha, Zebak; off uses Zebak, Kephri, Akkha, Ba-Ba |
 | **Stop after** | `0` | Stop once this many raids are completed (0 = never stop) |
 | **Flick prayers** | `true` | Flick prayers each tick instead of leaving them on |
