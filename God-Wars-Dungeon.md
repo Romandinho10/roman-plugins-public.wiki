@@ -23,7 +23,7 @@ You also need:
 
 - **God Equipment for protection**. For bandos the plugin checks all four to use the central dungeon area; without the full set it performs killcount in the encampment.
 - **An escape teleport you own.** The default is a Varrock teleport tablet, and tablets are withdrawn for you.
-- **A way back to Trollheim** — runes, a stony basalt or a chipped tablet.
+- **A way back to Trollheim** — runes, a stony basalt, a chipped tablet or a Ghommal's hilt.
 - **Coins**, if anything in your loadout is not already in the bank. See [Loadouts](Loadouts) for how buying and restocking works.
 
 Ropes are withdrawn automatically whenever the dungeon entrance rope, or either Saradomin rope, is still missing.
@@ -57,9 +57,8 @@ Every one of the four plugins has these four sections. Extras that only one boss
 | **Killcount loadout** | *(blank)* | Saved loadout to build killcount with; uses the boss loadout if empty |
 | **Rune pouch** | None | Rune pouch to carry, if any                                           |
 | **Blowpipe darts** | Amethyst dart | Darts to recharge the blowpipe with                                   |
-| **Ghommal's hilt** | None | Hilt to carry for its teleport                                        |
 | **Escape** | Varrock (Tablet) | How to escape when supplies or health run low                         |
-| **Trollheim teleport** | Runes | How to get back to the dungeon entrance                               |
+| **Trollheim teleport** | Runes | How to get back to the dungeon entrance; a Ghommal's hilt also lowers the boss-room killcount |
 | **Chinchompas** *(Armadyl)* | None | Chinchompas to stock for the chins method                             |
 | **Blood spell** *(Armadyl, Zamorak)* | None | Ancient blood spell to heal with during the fight                     |
 
@@ -190,11 +189,11 @@ Two methods place a cannon — **Bandos 9:0** and **Zamorak Bowfa**. Those route
 
 Minions already dying are skipped, and it moves on to the next target rather than waiting.
 
-**Ghommal's hilt** lowers how much killcount is needed before it enters:
+Picking a **Ghommal's hilt** as the Trollheim teleport also lowers how much killcount is needed before it enters:
 
-| Hilt | Killcount |
+| Trollheim teleport | Killcount |
 |---|---|
-| None or hilt 2 | 40 |
+| Runes, basalt, tablet, hilt 1 or hilt 2 | 40 |
 | Hilt 3 | 35 |
 | Hilt 4 | 30 |
 | Hilt 5 | 25 |

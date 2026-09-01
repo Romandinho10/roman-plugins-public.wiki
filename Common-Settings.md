@@ -10,6 +10,7 @@ Framework behaviour — how the bot banks, whether it logs, and what it does abo
 |---|---|---|
 | **High ping** | `false` | Pause a couple of ticks after every bank withdrawal so slow connections can settle |
 | **Logging** | `false` | Attach a log console to the bottom of the client |
+| **Hide overlays** | `false` | Hide the plugin's overlays |
 | **Bank speed** | `Fast` | How many banking actions to perform per tick — Slow (2), Medium (3) or Fast (4) |
 | **Renew membership** | `true` | Redeem or buy a bond when membership is about to run out |
 | **Trips to restock** | `20` | How many trips worth of supplies the restocker buys at once |
