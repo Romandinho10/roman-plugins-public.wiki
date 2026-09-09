@@ -33,6 +33,8 @@ Completes the Gauntlet and the Corrupted Gauntlet end to end — gathering, craf
 | **Runs to hop** | `0` | Hop to another world in the same region after this many completions (0 = disabled) |
 | **Webhook** | *(blank)* | Discord webhook to notify on enhanced loot (blank = off) |
 | **Only flick when low** | `false` | Keep prayers on normally; flick only below 12 prayer with no potions left |
+| **Don't switch styles** | `false` | Never change the attack style; leave whatever is selected in the combat tab |
+| **Debug logging** | `false` | Log what the bot decides each tick, so stalls are visible in the client log |
 
 ## Notes
 
@@ -45,3 +47,7 @@ Completes the Gauntlet and the Corrupted Gauntlet end to end — gathering, craf
 **Runs to hop** changes world after that many completions, staying in the same region. Set it to `0` to stay put.
 
 **Only flick when low** keeps prayers on normally and drops to flicking only below 12 prayer with no potions left. Off by default, which means it flicks throughout.
+
+**Don't switch styles** stops the plugin touching the attack style at all, including the swaps it normally makes against the Hunllef's prayers. Leave it off unless you are managing style yourself.
+
+**Debug logging** writes the decision it makes every tick to the client log. Turn it on only when something is stalling and you want to see why.

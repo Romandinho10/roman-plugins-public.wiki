@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Loadouts](Loadouts)
 - [Common settings](Common-Settings)
+- [Muling](Common-Settings#muling)
 
 ### Skilling
 

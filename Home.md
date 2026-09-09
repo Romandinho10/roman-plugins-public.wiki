@@ -23,7 +23,8 @@ A set of plugins developed by Roman
 ## Start here
 
 1. [G Loadouts](Loadouts) — the shared gear system.
-2. [Common settings](Common-Settings) — the options nearly every plugin shares: banking behaviour and Discord webhooks.
+2. [Common settings](Common-Settings) — the options nearly every plugin shares: banking behaviour, Discord webhooks, breaks and muling.
+3. [Muling](Common-Settings#muling) — handing gold and loot to a mule account, and how to run the mule.
 
 Then open the page for the plugin you want to run.
 

@@ -13,7 +13,8 @@
 - Hops away from a busy room, and bails out if someone crashes the kill.
 - Prays at the faction altar and picks up the pet if you get one while waiting for a respawn.
 - Recharges chargeable weapons, and collects from Death after a death.
-- Teleports out when supplies run down, picking the cannon back up first.
+- Teleports out when supplies run down, or when a break is due, picking the cannon back up first.
+- Hands unique drops to a mule and sells the rest of the loot on the Grand Exchange.
 
 ## Before you start
 
@@ -34,8 +35,8 @@ If your house has a jewellery box or a mounted glory, the plugin will use it as 
 
 1. Build and save a boss loadout in the **G Loadouts** panel, and enter its name into **Boss loadout**.
 2. Pick a **Kill method**. This chooses the route through the boss room as well as the style, so it has to match the gear in your loadout.
-3. Set **Food**, **Ranging potions** and **Stamina potions**.
-4. Set your **Escape** and **Trollheim teleport** to methods you actually own.
+3. Set **Food** and **Ranging potions**.
+4. Set your **Escape** and **Teleport** to methods you actually own.
 5. Start at or near a bank.
 
 ## Settings
@@ -55,10 +56,10 @@ Every one of the four plugins has these four sections. Extras that only one boss
 | **Boss loadout *** | *(blank)* | Required. Saved equipment loadout to fight the boss with              |
 | **Minion loadout** | *(blank)* | Saved loadout to kill minions with; uses the boss loadout if empty    |
 | **Killcount loadout** | *(blank)* | Saved loadout to build killcount with; uses the boss loadout if empty |
-| **Rune pouch** | None | Rune pouch to carry, if any                                           |
-| **Blowpipe darts** | Amethyst dart | Darts to recharge the blowpipe with                                   |
-| **Escape** | Varrock (Tablet) | How to escape when supplies or health run low                         |
-| **Trollheim teleport** | Runes | How to get back to the dungeon entrance; a Ghommal's hilt also lowers the boss-room killcount |
+| **Rune pouch** | None | Which rune pouch to carry, if any |
+| **Blowpipe dart** | Amethyst dart | Darts to recharge the blowpipe with |
+| **Escape** | Varrock (Tablet) | How to escape when health runs low |
+| **Teleport** | Runes | How to get back to the dungeon entrance; a Ghommal's hilt is carried and also lowers the killcount needed for the boss room |
 | **Chinchompas** *(Armadyl)* | None | Chinchompas to stock for the chins method                             |
 | **Blood spell** *(Armadyl, Zamorak)* | None | Ancient blood spell to heal with during the fight                     |
 
@@ -67,6 +68,7 @@ Every one of the four plugins has these four sections. Extras that only one boss
 | Setting | Default | What it does |
 |---|---|---|
 | **Longrange kc** | `false` | Use the longrange attack style while building killcount |
+| **Don't switch styles** | `false` | Never change the attack style; leave whatever is selected in the combat tab |
 
 ### Supplies
 
@@ -74,11 +76,10 @@ Every one of the four plugins has these four sections. Extras that only one boss
 |---|---|---|
 | **Food** | Cooked karambwan | Food to fill the remaining inventory space with |
 | **Ranging potions** | `6` | How many ranging potions to bring (0-20) |
-| **Stamina potion** *(not Armadyl)* | Regular | Which stamina potion to bring — regular or extended |
-| **Stamina potions** *(not Armadyl)* | `4` | How many stamina potions to bring (0-10) |
 | **Bones to peaches** | Tablet | How to cast bones to peaches, if at all |
 | **Leave for ranging potions** | `false` | Return to the bank when out of ranging potions |
-| **Antipoisons** *(Zamorak)* | `0` | How many antipoison potions to bring (0-10) |
+| **Antipoisons** *(Zamorak)* | `0` | How many antipoison potions to bring |
+| **Antipoison type** *(Zamorak)* | Antidote++ | Which antipoison potion to bring |
 
 Everything below the plugin's own settings — **Other** and **Webhooks** — is documented in [common settings](Common-Settings).
 
@@ -95,7 +96,7 @@ Kills **General Graardor**. Killcount comes from goblins, hobgoblins and jogres.
 | **6:0** *(default)* | no | A crossbow. The simpler of the two. |
 | **9:0** | required | A bow of Faerdhinen. Places a cannon and uses cannon clicks in place of some steps. |
 
-**6:0** waits for one of the bodyguards to be alive before committing to the rotation, and attacks Graardor directly until then.
+**6:0** walks to the first rotation tile the moment Graardor spawns and opens the rotation from there; it never attacks from the reset tile.
 
 **9:0** needs a cannon. A base is withdrawn if you do not own one, set up on a fixed tile at the start of the kill, repaired when it breaks, and picked up before you leave. On the opening rotation it holds for the first couple of bow attacks before it starts moving.
 
@@ -127,14 +128,15 @@ Zamorak has two settings the other bosses do not:
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Antipoisons** | `0` | How many antipoison potions to bring (0-10) |
+| **Antipoisons** | `0` | How many antipoison potions to bring |
+| **Antipoison type** | Antidote++ | Which antipoison potion to bring |
 | **Blood spell** | None | Blood burst or blood barrage, cast on stacked minions to heal during the fight |
 
 Choosing a blood spell repacks the rune pouch with blood, death and soul or chaos runes instead of the teleport and alching runes.
 
 ## G Armadyl
 
-Kills **Kree'arra**. Killcount comes from aviansie. This is the odd one of the four: it does not walk a rotation, and it does not use stamina potions at all — the **Stamina potion** and **Stamina potions** settings are not on this plugin.
+Kills **Kree'arra**. Killcount comes from aviansie. This is the odd one of the four: it does not walk a rotation.
 
 | Method | Cannon | What it does |
 |---|---|---|
@@ -189,15 +191,28 @@ Two methods place a cannon — **Bandos 9:0** and **Zamorak Bowfa**. Those route
 
 Minions already dying are skipped, and it moves on to the next target rather than waiting.
 
-Picking a **Ghommal's hilt** as the Trollheim teleport also lowers how much killcount is needed before it enters:
+Picking a **Ghommal's hilt** as the Teleport also lowers how much killcount is needed before it enters:
 
-| Trollheim teleport | Killcount |
+| Teleport | Killcount |
 |---|---|
 | Runes, basalt, tablet, hilt 1 or hilt 2 | 40 |
 | Hilt 3 | 35 |
 | Hilt 4 | 30 |
 | Hilt 5 | 25 |
 | Hilt 6 | 15 |
+
+## Loot and muling
+
+Every drop the plugin picks up is either kept, sold or muled:
+
+- **Uniques** — armour pieces, hilts, godsword shards, Bandos boots, the Saradomin sword and light, the steam battlestaff, Zamorakian spear, staff of the dead and Armadyl crossbow — go to the mule when [muling](Common-Settings#muling) is enabled. Frozen key pieces are untradeable and stay in the bank.
+- **Everything else on the faction's loot table** — rune gear, dragon med helms and spears, shield halves, seeds, grimy herbs, ores, logs, runes, adamant platebodies, summer pies, wine of zamorak — is sold on the Grand Exchange on later bank visits, whether or not muling is on.
+
+Anything your loadouts need is kept before that: one of each piece of gear in any loadout, and loadout quantities of consumables multiplied by **Trips to restock**.
+
+## Breaks
+
+A break due from the Break Handler cannot start inside the dungeon. The plugin finishes the current kill, teleports out with the emergency teleport (picking the cannon up first), takes the break at the bank, and travels back afterwards.
 
 ## Ironman support
 

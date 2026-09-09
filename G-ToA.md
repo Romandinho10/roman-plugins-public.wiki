@@ -9,7 +9,7 @@ Runs the Tombs of Amascut from the lobby to the loot room — invocations, puzzl
 - Fights all four path bosses: Akkha, Ba-Ba, Kephri and Zebak.
 - Fights both Warden phases and loots the chest.
 - Banks for its own supplies between raids, decants potions, and charges what needs charging.
-- Optionally summons greater thralls.
+- Hands unique drops to a mule and sells the common loot on the Grand Exchange.
 - Stops after a set number of raids.
 
 ## Before you start
@@ -26,15 +26,15 @@ Everything else is optional and falls back to one of those three.
 
 You also need:
 
-- Supplies either in the bank or enough coins to purchase them — food, restores, and combat potions.
-- **Thralls** additionally need 76 Magic.
+- Supplies either in the bank or enough coins to purchase them — brews, restores and combat potions.
+- Fairy rings unlocked and a Dramen or Lunar staff, or the plugin brings a Nardah teleport instead.
 
 ## Setup
 
 1. Build and save your three required loadouts in the **G Loadouts** panel. Name them something short.
 2. Enter those names into **Melee loadout**, **Ranged loadout** and **Magic loadout**.
 3. Pick a **Raid level** preset.
-4. Set your supply counts — **Combat potions**, **Ranging potions**, and whether you want divine potions and sanfew serums.
+4. Set your supply counts — **Combat potions** and **Ranging potions** — and leave **Auto fill brews/restores** on unless you want fixed counts.
 5. Optionally fill in spec loadouts for the bosses you want to spec.
 
 ## Raid levels
@@ -81,6 +81,8 @@ Hardcore, Deadly Prayers, On a Diet, Lively Larvae, More Overlords, Blowing Mud,
 
 **The four top presets pair up.** 470 and 485 are the keris-free boards; 500 and 515 are the same boards with **Dehydration** added (the "- D" in the name). Within each pair the only difference is **More Overlords**: 485 and 515 have it, 470 and 500 drop it for a noticeably faster Kephri.
 
+If you own a **Keris partisan of the sun**, it is carried on every preset as an emergency heal — the plugin specs with it when health or run energy gets critical.
+
 **The Dehydration presets (500 and 515)** disable healing potions, so the plugin banks extra restores instead of brews, claims the power bundle from the helpful spirit, and brings a **Keris partisan of the sun** along automatically for its emergency special. If you do not own one but have a **Keris partisan** and a **Jewel of the sun** in the bank, the plugin withdraws them and attaches the jewel to create it. With neither available, it drops to the matching non-Dehydration board — 515 runs as 485 and 500 as 470 — until a keris or jewel shows up in the bank, then returns to the full preset. You can also pick Expert (470 - Auto) or Expert (485 - Auto) directly to run those boards permanently — normal brews and food work there. Under Dehydration most special attacks are withheld — only defence reduction, the Ba-Ba spec and the whack weapon stay enabled.
 
 ### Supported invocations
@@ -106,10 +108,15 @@ These are the invocations the plugin has logic for — every preset is built fro
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Raid level** | Expert (515 - Auto - D) | Invocation preset to set before starting; Entry sets Double Trouble only |
+| **Raid level** | Expert (470 - Auto) | Invocation preset to set before starting; Entry sets Double Trouble only |
 | **Start BaBa** | `true` | Do the paths in the order Ba-Ba, Kephri, Akkha, Zebak; off uses Zebak, Kephri, Akkha, Ba-Ba |
 | **Stop after** | `0` | Stop once this many raids are completed (0 = never stop) |
+| **Raids to hop** | `0` | Hop to another world in the lobby after this many raids (0 = disabled) |
 | **Flick prayers** | `true` | Flick prayers each tick instead of leaving them on |
+| **Don't switch styles** | `false` | Never change the attack style; leave whatever is selected in the combat tab |
+| **Mage Zebak (Shadow)** | `false` | Use the magic loadout on Zebak instead of the ranged loadout |
+| **Force main weapon on boulders** | `false` | Use the ranged loadout on Ba-Ba's boulders instead of the fast ranged loadout |
+| **Force 2nd power bundle** | `false` | Always claim the power bundle for the second supply bundle instead of life |
 
 ### Loadouts
 
@@ -127,10 +134,7 @@ These are the invocations the plugin has logic for — every preset is built fro
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Akkha spec loadout** | *(blank)* | Optional. Saved loadout holding the spec weapon to use on Akkha; falls back to the melee loadout |
 | **Kephri spec loadout** | *(blank)* | Optional. Saved loadout holding the spec weapon to use on Kephri; falls back to the stab loadout |
-| **Ba-Ba spec loadout** | *(blank)* | Optional. Saved loadout holding the spec weapon to use on Ba-Ba; falls back to the melee loadout |
-| **Zebak spec loadout** | *(blank)* | Optional. Saved loadout holding the spec weapon to use on Zebak; must be usable at range |
 | **Defence reduction loadout** | *(blank)* | Optional. Saved loadout holding a defence-draining spec weapon; used before the boss spec when set |
 | **Warden P1 spec loadout** | *(blank)* | Optional. Saved loadout holding the spec weapon for the obelisk; falls back to the melee loadout |
 | **Warden P2 spec loadout** | *(blank)* | Optional. Saved loadout holding the spec weapon for the exposed core; falls back to the melee loadout |
@@ -141,13 +145,14 @@ These are the invocations the plugin has logic for — every preset is built fro
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Divine potions** | `false` | Carry divine super combat and divine ranging potions instead of the regular versions |
 | **Heart** | None | Magic-boosting heart carried into the raid and used whenever magic is needed |
 | **Sanfew serums** | `true` | Carry sanfew serums instead of super restores |
-| **Thralls** | `false` | Summon greater thralls with the Book of the dead; needs 76 Magic and the Arceuus spellbook |
-| **Rune pouch** | Rune pouch | Pouch carried for thrall runes; fill it with fire, blood and cosmic runes yourself *(only shown when **Thralls** is on)* |
 | **Combat potions** | `2` | Super combat potions carried into the raid; 0 takes none |
 | **Ranging potions** | `1` | Ranging potions carried into the raid; 0 takes none |
+| **Auto fill brews/restores** | `true` | Fill the remaining inventory slots with brews and restores automatically |
+| **Brews** | `8` | Saradomin brews carried into the raid *(only shown when **Auto fill brews/restores** is off)* |
+| **Restores** | `3` | Super restores or sanfew serums carried into the raid *(only shown when **Auto fill brews/restores** is off)* |
+| **Pickaxe from bank** | `true` | Deposit the best owned pickaxe in the lobby cavity so the Het statue hands it out |
 
 ## Notes
 
@@ -160,23 +165,31 @@ Every optional loadout falls back to a required one if you leave it blank, so yo
 | Stab loadout | Melee loadout |
 | Fast ranged loadout | Ranged loadout |
 | Warden core loadout | Melee loadout |
-| Akkha spec loadout | Melee loadout |
 | Kephri spec loadout | Stab loadout |
-| Ba-Ba spec loadout | Melee loadout |
 | Warden P1 / P2 / P3 spec loadouts | Melee loadout |
 | Core whack loadout | Melee loadout |
-
-**Zebak spec loadout** is the exception — it has no fallback, and whatever you put in it must be usable at range. Leave it blank to skip specs at Zebak entirely.
 
 **Defence reduction loadout** is also special: rather than replacing a boss spec, it is used *before* one. Put a defence-draining weapon in it — a Bandos godsword or dragon warhammer — and the plugin drains first, then specs.
 
 ### Supplies
 
-**Divine potions** swaps super combat and ranging for their divine versions. **Sanfew serums** swaps super restores for sanfew serums, and is on by default.
+**Sanfew serums** swaps super restores for sanfew serums, and is on by default.
+
+**Auto fill brews/restores** fills whatever inventory space is left after gear, potions and travel items with brews and restores at roughly three brews per restore (one per restore with a keris partisan of the sun). Turn it off to set **Brews** and **Restores** by hand.
 
 **Combat potions** and **Ranging potions** are counts, not toggles — set either to `0` to bring none.
 
 **Heart** carries an imbued or saturated heart and uses it whenever magic is needed.
+
+**Pickaxe from bank** drops your best pickaxe into the lobby cavity so the Het statue hands it back inside the raid, saving an inventory slot.
+
+### Getting there
+
+With fairy rings unlocked and a Dramen or Lunar staff owned, the staff is worn to the raid. Without either, one Nardah teleport scroll is carried instead and restocked in bulk like any other consumable.
+
+### Loot
+
+Purples — Tumeken's shadow, Osmumten's fang, Lightbearer, Elidinis' ward, the Masori pieces, the thread, breach, eye, jewel and the fang ornament kit — are handed to the mule when [muling](Common-Settings#muling) is enabled. Common loot — runes, seeds, ores, coal and uncut gems — is sold on the Grand Exchange on later bank visits. Anything your loadouts use is kept first: a fang in your melee loadout stays, a second one goes.
 
 ### Prayers
 
